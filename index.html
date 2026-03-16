@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>⭐ Prince Mini Star Clicker</title>
+    <meta name="description"
+        content="Klik je weg naar sterrenheerschap­pij! Prince Mini Star Clicker — een verslavende idle clicker game met sterren, upgrades, gebouwen en spectaculaire animaties." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Floating particles background -->
+    <div id="bg-particles"></div>
+
+    <!-- Header -->
+    <header class="game-header">
+        <div class="header-logo">⭐ Prince Mini Star Clicker</div>
+        <div class="header-stats">
+            <div class="stat-pill" id="cps-display">
+                <span class="stat-icon">⚡</span>
+                <span id="cps-value">0</span> per seconde
+            </div>
+            <div class="stat-pill" id="total-display">
+                <span class="stat-icon">🏆</span>
+                <span id="total-value">0</span> totaal
+            </div>
+        </div>
+    </header>
+
+    <main class="game-layout">
+
+        <!-- LEFT PANEL: Cookie -->
+        <section class="cookie-panel">
+            <div class="cookie-counter-wrap">
+                <h1 class="cookie-count" id="cookie-count">0</h1>
+                <p class="cookie-label">sterren</p>
+            </div>
+
+            <div class="cookie-wrap" id="cookie-wrap">
+                <div class="cookie-glow"></div>
+                <div class="cookie-btn" id="cookie-btn" title="Klik voor sterren!">
+                    ⭐
+                </div>
+                <div class="click-ripple" id="click-ripple"></div>
+            </div>
+
+            <div class="cookie-subtext">
+                Klik per klik: <strong id="click-power">1</strong> ⭐
+            </div>
+
+            <!-- Milestones -->
+            <div class="milestones" id="milestones"></div>
+        </section>
+
+        <!-- RIGHT PANEL: Shop & Upgrades -->
+        <section class="shop-panel">
+
+            <!-- Upgrades -->
+            <div class="panel-section upgrades-section">
+                <h2 class="panel-title">✨ Upgrades</h2>
+                <div class="upgrades-grid" id="upgrades-grid"></div>
+            </div>
+
+            <!-- Buildings -->
+            <div class="panel-section buildings-section">
+                <h2 class="panel-title">🏗️ Gebouwen</h2>
+                <div class="buildings-list" id="buildings-list"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Floating click particles container -->
+    <div id="particles-container"></div>
+
+    <!-- Achievement popup -->
+    <div class="achievement-popup" id="achievement-popup">
+        <div class="achievement-icon" id="ach-icon">🏆</div>
+        <div class="achievement-text">
+            <div class="ach-title" id="ach-title">Prestatie ontgrendeld!</div>
+            <div class="ach-desc" id="ach-desc"></div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>

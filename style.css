@@ -1,0 +1,769 @@
+/* ============================================================
+   PRINCE MINI STAR CLICKER - Premium Dark Theme
+   ============================================================ */
+
+:root {
+  --bg-deep: #0a0a12;
+  --bg-mid: #12121f;
+  --bg-panel: #16162a;
+  --bg-card: rgba(255, 255, 255, 0.04);
+  --bg-card-hover: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(251, 191, 36, 0.4);
+
+  --gold: #fbbf24;
+  --gold-light: #fde68a;
+  --gold-dark: #d97706;
+  --purple: #8b5cf6;
+  --purple-light: #a78bfa;
+  --teal: #14b8a6;
+  --red: #ef4444;
+  --green: #22c55e;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --shadow-gold: 0 0 30px rgba(251, 191, 36, 0.25);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+
+  --font: 'Outfit', sans-serif;
+}
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── Background animated gradient ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(139, 92, 246, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 90%, rgba(251, 191, 36, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(20, 184, 166, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Background floating particles ── */
+#bg-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: float-particle linear infinite;
+  opacity: 0;
+}
+
+@keyframes float-particle {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+
+  5% {
+    opacity: 1;
+  }
+
+  95% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translateY(-100px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ── Header ── */
+.game-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  background: rgba(10, 10, 18, 0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  top: 0;
+  position: sticky;
+}
+
+.header-logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.header-stats {
+  display: flex;
+  gap: 12px;
+}
+
+.stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+}
+
+.stat-pill:hover {
+  border-color: var(--border-glow);
+  background: rgba(251, 191, 36, 0.06);
+  color: var(--gold-light);
+}
+
+.stat-icon {
+  font-size: 0.9rem;
+}
+
+/* ── Game Layout ── */
+.game-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 0;
+  min-height: calc(100vh - 65px);
+}
+
+/* ── Cookie Panel (left) ── */
+.cookie-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  gap: 20px;
+  border-right: 1px solid var(--border);
+}
+
+.cookie-counter-wrap {
+  text-align: center;
+}
+
+.cookie-count {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, #fff 0%, var(--gold-light) 50%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  transition: transform 0.1s ease;
+  letter-spacing: -2px;
+}
+
+.cookie-count.pop {
+  animation: counter-pop 0.15s ease;
+}
+
+@keyframes counter-pop {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.cookie-label {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 2px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ── Cookie Button ── */
+.cookie-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cookie-glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.25) 0%, rgba(139, 92, 246, 0.15) 50%, transparent 70%);
+  animation: pulse-glow 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+.cookie-btn {
+  font-size: clamp(7rem, 14vw, 11rem);
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.08s ease, filter 0.08s ease;
+  filter: drop-shadow(0 8px 24px rgba(251, 191, 36, 0.4));
+  display: block;
+  line-height: 1;
+}
+
+.cookie-btn:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 12px 36px rgba(251, 191, 36, 0.7)) drop-shadow(0 0 20px rgba(139, 92, 246, 0.4));
+}
+
+.cookie-btn:active {
+  transform: scale(0.93) rotate(-3deg);
+  filter: drop-shadow(0 4px 16px rgba(251, 191, 36, 0.8));
+}
+
+.click-ripple {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 2px solid rgba(251, 191, 36, 0.6);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
+}
+
+.click-ripple.animate {
+  animation: ripple-expand 0.5s ease-out forwards;
+}
+
+@keyframes ripple-expand {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.cookie-subtext {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.cookie-subtext strong {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ── Milestones ── */
+.milestones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  max-width: 360px;
+}
+
+.milestone-badge {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  animation: badge-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes badge-pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ── Shop Panel (right) ── */
+.shop-panel {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 65px);
+  overflow-y: auto;
+  background: var(--bg-mid);
+}
+
+.shop-panel::-webkit-scrollbar {
+  width: 4px;
+}
+
+.shop-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.shop-panel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+/* ── Panel Section ── */
+.panel-section {
+  padding: 20px;
+}
+
+.panel-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Upgrades Grid ── */
+.upgrades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 8px;
+}
+
+.upgrade-btn {
+  aspect-ratio: 1;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.upgrade-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.upgrade-btn:hover:not(:disabled)::before {
+  opacity: 1;
+}
+
+.upgrade-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(251, 191, 36, 0.2);
+}
+
+.upgrade-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  filter: grayscale(0.6);
+}
+
+.upgrade-btn.purchased {
+  opacity: 0.4;
+  cursor: default;
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.upgrade-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e1e30;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 100;
+  text-align: center;
+  min-width: 130px;
+}
+
+.upgrade-tooltip .tip-name {
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 2px;
+}
+
+.upgrade-tooltip .tip-cost {
+  color: var(--gold);
+  font-size: 0.72rem;
+}
+
+.upgrade-tooltip .tip-desc {
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  margin-top: 3px;
+}
+
+.upgrade-btn:hover .upgrade-tooltip {
+  opacity: 1;
+}
+
+/* ── Buildings ── */
+.buildings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.building-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.building-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.06), transparent);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.building-card:hover:not(.locked)::before {
+  opacity: 1;
+}
+
+.building-card:hover:not(.locked) {
+  border-color: rgba(251, 191, 36, 0.3);
+  transform: translateX(3px);
+  box-shadow: var(--shadow-gold);
+}
+
+.building-card:active:not(.locked) {
+  transform: translateX(1px) scale(0.99);
+}
+
+.building-card.locked {
+  opacity: 0.4;
+  cursor: not-allowed;
+  filter: grayscale(0.7);
+}
+
+.building-card.cant-afford {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.building-emoji {
+  font-size: 2rem;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+  flex-shrink: 0;
+  min-width: 40px;
+  text-align: center;
+}
+
+.building-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.building-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.building-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.building-cps {
+  font-size: 0.72rem;
+  color: var(--teal);
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+.building-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.building-count {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.building-cost {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.building-cost.can-afford {
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* Progress bar on building card */
+.building-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+  transition: width 0.3s ease;
+}
+
+/* ── Floating Click Particles ── */
+#particles-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.click-particle {
+  position: absolute;
+  font-size: 1rem;
+  font-weight: 800;
+  pointer-events: none;
+  color: var(--gold-light);
+  text-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+  animation: particle-float 1.2s ease-out forwards;
+  white-space: nowrap;
+}
+
+@keyframes particle-float {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  30% {
+    transform: translateY(-35px) scale(1.1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-80px) scale(0.7);
+    opacity: 0;
+  }
+}
+
+.mini-cookie {
+  position: absolute;
+  font-size: 1.4rem;
+  pointer-events: none;
+  animation: mini-cookie-fly 0.9s ease-out forwards;
+}
+
+@keyframes mini-cookie-fly {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ── Achievement Popup ── */
+.achievement-popup {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(22, 22, 42, 0.95);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  z-index: 1000;
+  transform: translateX(-200%);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: var(--shadow-gold), var(--shadow-card);
+  backdrop-filter: blur(20px);
+  max-width: 300px;
+}
+
+.achievement-popup.show {
+  transform: translateX(0);
+}
+
+.achievement-icon {
+  font-size: 2rem;
+}
+
+.ach-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ach-desc {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .cookie-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 24px 16px;
+    gap: 14px;
+  }
+
+  .shop-panel {
+    height: auto;
+    max-height: 60vh;
+  }
+
+  .header-stats {
+    display: none;
+  }
+}
+
+/* ── Number formatting animation ── */
+.number-tick {
+  display: inline-block;
+  animation: tick 0.1s ease;
+}
+
+@keyframes tick {
+  0% {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ── Golden shimmer on cookie button ── */
+.cookie-btn.shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  animation: shimmer 0.5s ease forwards;
+}
+
+@keyframes shimmer {
+  to {
+    left: 200%;
+  }
+}
